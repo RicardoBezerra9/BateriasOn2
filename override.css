@@ -1,0 +1,490 @@
+/*
+ * Override styles for battery cards and related components.
+ *
+ * This file is loaded after the main style.css to ensure that the
+ * properties defined here take precedence over older definitions
+ * scattered throughout the original stylesheet. The goal is to
+ * faithfully reproduce the card model provided by the client: using
+ * Poppins typography, proper colours, adjusted spacings and sizes,
+ * and consistent iconography. All rules here include !important to
+ * guarantee they override previous declarations.
+ */
+
+/* Base card appearance */
+.battery-card,
+.battery-card-single {
+  background: #fff !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04) !important;
+  /* Reduzimos o padding e o espaçamento vertical dos cartões para
+     evitar excesso de altura em dispositivos móveis. */
+  padding: 0.8rem 1rem !important;
+  color: var(--dark-blue) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin-bottom: 0.8rem !important;
+}
+
+/* Flex sizing for option cards */
+.battery-options .battery-card {
+  flex: 1 1 calc(33.333% - 1rem) !important;
+}
+
+/* Full width on mobile */
+@media (max-width: 768px) {
+  .battery-card {
+    flex: 1 1 100% !important;
+  }
+}
+
+/* Header image */
+/* Ajuste no tamanho da imagem para harmonizar com o modelo: aumenta
+   levemente a largura e mantém proporção para dar mais presença à
+   bateria sem sacrificar espaço vertical. */
+.battery-card-header .battery-image {
+  width: 72px !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+/* Pricing section */
+.battery-pricing .installments {
+  font-size: 0.8rem !important;
+  color: var(--dark-blue) !important;
+  margin-bottom: 0.1rem !important;
+}
+.battery-pricing .installments .highlight-orange {
+  color: var(--highlight-orange) !important;
+  font-weight: 700 !important;
+}
+.battery-pricing .battery-price {
+  font-size: 1.75rem !important;
+  font-weight: 800 !important;
+  color: var(--brand-blue) !important;
+  margin-bottom: 0.1rem !important;
+}
+.battery-pricing .cash-label {
+  font-size: 0.7rem !important;
+  color: var(--text-blue) !important;
+}
+.battery-pricing .cash-price {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  color: var(--brand-blue) !important;
+}
+
+/* Discount row */
+.battery-discount-row {
+  display: flex !important;
+  align-items: center !important;
+  background-color: var(--highlight-orange) !important;
+  color: var(--dark-blue) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  padding: 0.4rem 0.6rem !important;
+  border-radius: 8px !important;
+  /* Menor margem vertical para aproximar dos outros elementos e
+     harmonizar com a tarja superior */
+  margin: 0.3rem 0 !important;
+}
+.battery-discount-row .discount-icon {
+  width: 20px !important;
+  height: 20px !important;
+  margin-right: 0.5rem !important;
+  flex-shrink: 0 !important;
+  border: none !important;
+  /* Prevent old triangular arrow from appearing */
+  border-top: none !important;
+  border-bottom: none !important;
+  border-right: none !important;
+}
+
+/* Specifications */
+.battery-specs-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+  font-size: 0.8rem !important;
+  color: var(--dark-blue) !important;
+  margin-bottom: 0.4rem !important;
+}
+.battery-specs-row strong {
+  font-weight: 600 !important;
+  color: var(--dark-blue) !important;
+}
+
+/* Info rows */
+.info-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background-color: #f4f7fc !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  padding: 0.4rem 0.6rem !important;
+  font-size: 0.8rem !important;
+  color: var(--dark-blue) !important;
+  margin-bottom: 0.3rem !important;
+}
+.info-row .edit-btn {
+  background-color: #dde9ff !important;
+  color: var(--dark-blue) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 0.2rem 0.6rem !important;
+  font-size: 0.75rem !important;
+  cursor: pointer !important;
+  font-family: 'Poppins', Arial, sans-serif !important;
+}
+
+/* Feature list */
+.battery-features-list .feature-row {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 0.4rem !important;
+  font-size: 0.8rem !important;
+  color: var(--dark-blue) !important;
+  margin-bottom: 0.3rem !important;
+}
+.battery-features-list .feature-row img {
+  width: 18px !important;
+  height: 18px !important;
+  object-fit: contain !important;
+  margin-top: 2px !important;
+}
+
+/* Highlight text */
+.highlight-orange {
+  color: var(--highlight-orange) !important;
+  font-weight: 600 !important;
+}
+
+/* CTA buttons */
+.battery-card .btn-order-battery,
+.battery-card-single .btn-order-battery {
+  width: 100% !important;
+  background-color: var(--highlight-orange) !important;
+  color: var(--dark-blue) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 0.5rem 0 !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  margin-top: 0.4rem !important;
+  font-family: 'Poppins', Arial, sans-serif !important;
+}
+
+/* Ajustes de tamanho para botão primário no cabeçalho e seções diversas.
+   Reduz a altura para evitar que o botão fique quadrado em telas menores. */
+/* Ajuste de tamanho para o botão primário no cabeçalho, hero e etapas.
+   Aumenta levemente o padding sem deixar o botão quadrado e mantém
+   o texto em apenas uma linha. */
+/* Ajuste do botão de ação principal (header, hero e passos)
+   para que fique levemente maior, com a mesma fonte e em uma única linha */
+/* Ajusta tamanho e proporção do botão principal (cabeçalho, hero e etapas).
+   Aumenta o padding horizontal e vertical para que o botão não fique
+   quadrado e mantenha o texto em uma única linha. */
+/* Ajuste de botões principais para aumentar levemente a altura
+   sem quebrar a frase em duas linhas. Aplica-se ao botão do cabeçalho,
+   ao botão da seção hero e ao botão da seção de etapas. */
+.header .btn.btn-primary,
+.hero .btn.btn-primary,
+.steps .btn.btn-primary {
+  /* Ajustamos o padding vertical levemente para aumentar a altura do
+     botão principal. No cabeçalho especificamente ele ficará um pouco
+     mais alto que nas outras seções. */
+  padding: 1rem 2.8rem !important;
+  font-size: 1rem !important;
+  line-height: 1 !important;
+  border-radius: 8px !important;
+  white-space: nowrap !important;
+  /* Garante largura mínima para o botão de cabeçalho e demais botões
+     principais, evitando que fiquem muito estreitos em telas maiores */
+  min-width: 160px !important;
+}
+
+/* Reduz o espaçamento entre o logotipo e o botão no cabeçalho para
+   evitar que o botão fique desalinhado com a largura da página. */
+header nav {
+  gap: 0.5rem !important;
+}
+
+/* Ajusta a posição dos elementos no cabeçalho para que o link de dúvidas e o
+   botão fiquem próximos ao logotipo em vez de alinhados à extrema direita. */
+.header .header-content {
+  justify-content: flex-start !important;
+  gap: 1rem !important;
+}
+
+/* Botão da seção hero (abaixo do slogan): aumenta a largura
+   horizontal (quase o dobro) e mantém altura levemente aumentada. */
+/* Botão da seção hero (abaixo do slogan): aumenta a largura e altura um pouco mais
+   para que ocupe praticamente o dobro de espaço horizontal em relação ao modelo
+   anterior e mantenha o texto centralizado em uma linha. */
+.hero .hero-actions .btn.btn-primary {
+  padding: 1rem 4rem !important;
+  /* Largura mínima ampliada para dobrar o tamanho do botão sem quebrar a frase */
+  min-width: 280px !important;
+}
+
+/* Distribui os botões da hero igualmente para preencher toda a largura da seção.
+   No desktop eles dividem o espaço lado a lado; no mobile empilham. */
+.hero .hero-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  gap: 1rem !important;
+}
+.hero .hero-actions .btn {
+  flex: 1 1 calc(50% - 0.5rem) !important;
+  width: auto !important;
+  text-align: center !important;
+}
+@media (max-width: 768px) {
+  .hero .hero-actions .btn {
+    flex: 1 1 100% !important;
+  }
+}
+
+/* Garante que o botão secundário na hero tenha proporções semelhantes ao primário */
+.hero .hero-actions .btn.btn-secondary {
+  /* A largura e o preenchimento do botão secundário agora são definidos
+     pelo flex da hero-actions para que ocupe a mesma proporção que o botão principal. */
+  padding: 1rem 2rem !important;
+  font-size: 1rem !important;
+  line-height: 1 !important;
+}
+
+/* Ajustes nos itens da seção de etapas para garantir círculos perfeitos e
+   espaçamento mais compacto. O gap e o padding são reduzidos em cerca
+   de 10%, mantendo o círculo totalmente redondo em qualquer tela. */
+.steps .step-item {
+  /* Reduzimos o padding e o gap em cerca de 10% para aproximar os elementos,
+     garantindo que os círculos permaneçam perfeitamente redondos tanto no
+     desktop quanto no mobile. */
+  padding: 0.8rem !important;
+  gap: 0.8rem !important;
+  margin-bottom: 0.7rem !important;
+}
+
+.steps .step-number {
+  width: 32px !important;
+  height: 32px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% !important;
+}
+
+/* Aumenta levemente o espaçamento vertical e horizontal entre os rótulos e
+   os campos de texto nas seções de dados, endereço e pagamento para
+   melhorar a legibilidade, conforme solicitado. */
+.order-form-panel .field-group {
+  margin-bottom: 1.2rem !important;
+}
+
+.order-form-panel .field-group label,
+.order-form-panel .field-group input,
+.order-form-panel .field-group select {
+  margin-top: 0.3rem !important;
+}
+
+/* Ajuste da tarja superior de marca para reduzir altura, alinhar à largura do cartão
+   e harmonizar com a tarja de desconto. A tarja ocupa toda a largura do cartão,
+   com texto centralizado e cantos arredondados de acordo com o modelo. */
+.brand-ribbon {
+  display: block !important;
+  width: 100% !important;
+  padding: 0.3rem 0.5rem !important;
+  margin-bottom: 0.3rem !important;
+  text-align: center !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+
+/* Configura o contêiner das opções de bateria para alinhar os cards
+   lado a lado em telas grandes e empilhar em telas menores. */
+/* Container das opções de bateria: alinhamento horizontal com
+   espaçamento uniforme entre os cards em telas maiores. */
+.battery-options {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 1rem !important;
+  width: 100% !important;
+}
+.battery-options .battery-card {
+  flex: 0 0 calc(33.333% - 1rem) !important;
+}
+@media (max-width: 768px) {
+  .battery-options {
+    flex-wrap: wrap !important;
+  }
+  .battery-options .battery-card {
+    flex: 1 1 100% !important;
+  }
+}
+
+/* Expande a largura do contêiner da seção de pedidos para utilizar
+   praticamente toda a área horizontal da página em telas grandes. */
+.order-section .container {
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+
+/* Ajuste de layout para os cartões e formulário em desktop: posiciona lado a lado
+   e define proporções mais harmoniosas. */
+.order-container {
+  display: flex !important;
+  gap: 2rem !important;
+  flex-wrap: wrap !important;
+}
+/* Ajusta as proporções entre o cartão selecionado e o formulário no desktop.
+   O cartão ocupa um pouco mais de espaço e o formulário fica mais estreito
+   para uma composição mais equilibrada. */
+.order-container #batteryCard {
+  /* Ajusta proporção do cartão selecionado para ocupar um pouco mais de largura no desktop */
+  flex: 0 0 45% !important;
+}
+.order-container .order-form-panel {
+  /* O formulário ocupa o restante da largura, ficando levemente mais estreito */
+  flex: 1 1 55% !important;
+}
+@media (max-width: 768px) {
+  .order-container #batteryCard,
+  .order-container .order-form-panel {
+    flex: 1 1 100% !important;
+  }
+}
+.battery-card .btn-order-battery:hover,
+.battery-card-single .btn-order-battery:hover {
+  background-color: #d8901d !important;
+}
+
+/* Botão flutuante do WhatsApp: fixado no canto inferior direito */
+.whatsapp-float {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1000;
+  width: 56px;
+  height: 56px;
+  background-color: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  transition: transform 0.2s ease;
+}
+
+/* Harmoniza a fonte das perguntas do FAQ com a das respostas para consistência visual */
+.faq-question {
+  font-family: 'Poppins', Arial, sans-serif !important;
+  font-weight: 600 !important;
+  color: var(--dark-blue) !important;
+}
+.faq-answer {
+  font-family: 'Poppins', Arial, sans-serif !important;
+  color: var(--dark-blue) !important;
+}
+.whatsapp-float:hover {
+  transform: scale(1.05);
+}
+.whatsapp-float img {
+  width: 28px;
+  height: 28px;
+}
+
+/* ===============================================================================
+ * Hero section customizations
+ *
+ * This block redesigns the hero section to better fit the customer's
+ * requirements. We add a photographic background of a mechanic installing
+ * a battery, soften the overlay for better readability, increase the
+ * headline size (and remove the bold weight), adjust spacing, and
+ * arrange the action buttons so that they occupy most of the available
+ * width and stay on a single line on desktop (stacking on mobile).
+ */
+.hero {
+  background-image: url("./assets/hero.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  position: relative !important;
+  padding: 4rem 0 !important;
+}
+.hero::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+  z-index: 1 !important;
+}
+.hero .container {
+  position: relative !important;
+  z-index: 2 !important;
+}
+.hero h1 {
+  /* Aumentamos o tamanho do texto do herói em cerca de 20% para dar
+     mais destaque à frase principal. */
+  font-size: 3.2rem !important;
+  /* Removemos o peso extra de negrito para que o texto fique mais leve */
+  font-weight: 400 !important;
+  color: var(--dark-blue) !important;
+  /* Aumentamos o espaçamento abaixo da frase para dar mais respiro */
+  margin-bottom: 1.2rem !important;
+  line-height: 1.2 !important;
+}
+.hero .highlight {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: var(--highlight-orange) !important;
+  margin-bottom: 2rem !important;
+}
+.hero-actions {
+  display: flex !important;
+  gap: 1rem !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+}
+.hero-actions .btn {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Ajusta o layout de navegação no cabeçalho para aproximar o botão da logomarca
+   e evitar que se projete para fora da área visível em telas estreitas */
+.header nav {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+/* Garante que o container das opções de bateria utilize toda a largura disponível 
+   no desktop, alinhando os três cards ao ocupar 100% da página */
+.battery-options {
+  width: 100% !important;
+}
+
+/* Aumenta a largura do container na seção de pedido para aproveitar 
+   toda a área horizontal disponível na renderização de desktop */
+.order-section .container {
+  width: 100% !important;
+}
+@media (max-width: 768px) {
+  .hero-actions {
+    flex-direction: column !important;
+  }
+  .hero-actions .btn {
+    width: 100% !important;
+  }
+}

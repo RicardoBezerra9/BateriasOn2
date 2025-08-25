@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard • Baterias1</title>
+  <style>
+    :root {
+      --blue: #0054a6;
+      --violet: #6a1b9a;
+      --muted: #f4f7ff;
+      --ink: #0c1220;
+      --surface: #fff;
+      --line: #e6ecff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(180deg, #f4f7ff, #f9f6ff);
+      color: var(--ink);
+    }
+    header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--blue);
+      color: #fff;
+      padding: 12px 16px;
+      flex-wrap: wrap;
+    }
+    .wrap {
+      padding: 20px;
+      max-width: 95%;
+      margin: 0 auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+    .kpi {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--violet);
+    }
+    .label {
+      color: #51607a;
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow-y: auto;
+    }
+    th,
+    td {
+      padding: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      text-align: left;
+    }
+    th {
+      color: #51607a;
+      font-weight: 600;
+      background: #f8f9fa;
+      position: sticky;
+      top: 0;
+    }
+    .status-select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 12px;
+    }
+    .logout {
+      background: var(--violet);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .back {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+      align-items: center;
+    }
+    .filters input,
+    .filters select,
+    .filters button {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.85rem;
+      min-width: 120px;
+    }
+    .filters button.active {
+      background: var(--blue);
+      color: #fff;
+    }
+    .period-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+    .period-btn {
+      background: #f8f9fa;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+    .period-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .period-btn:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .btn {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      filter: brightness(1.1);
+    }
+    .btn-secondary {
+      background: #6c757d;
+    }
+    .btn-success {
+      background: #28a745;
+    }
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .chart-container {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .chart-title {
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    canvas {
+      max-height: 300px;
+    }
+    /* Scroll for table */
+    .table-wrapper {
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .report-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .export-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .wrap {
+        padding: 12px;
+      }
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 8px;
+      }
+      .kpi {
+        font-size: 20px;
+      }
+      .filters {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filters input,
+      .filters select,
+      .filters button {
+        min-width: auto;
+        width: 100%;
+      }
+      .period-filters {
+        justify-content: center;
+      }
+      .period-btn {
+        flex: 1;
+        min-width: 60px;
+        text-align: center;
+      }
+      .actions {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+      .charts {
+        grid-template-columns: 1fr;
+      }
+      th, td {
+        font-size: 11px;
+        padding: 6px 4px;
+      }
+      .report-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .export-buttons {
+        justify-content: center;
+      }
+      header {
+        padding: 8px 12px;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .logout {
+        width: 100%;
+        text-align: center;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .period-btn {
+        font-size: 10px;
+        padding: 4px 8px;
+      }
+      .kpi {
+        font-size: 18px;
+      }
+      th, td {
+        font-size: 10px;
+        padding: 4px 2px;
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <script>
+    if(localStorage.getItem('auth_dashboard')!=='ok'){ location.replace('login.html'); }
+  </script>
+  <header>
+    <div><a class="back" href="./index.html">← Voltar</a> &nbsp; <strong>📊 Dashboard</strong></div>
+    <button class="logout" onclick="localStorage.removeItem('auth_dashboard');location.href='login.html'">Sair</button>
+  </header>
+  
+  <div class="wrap">
+    <!-- KPIs -->
+    <div class="grid">
+      <div class="card"><div class="label">Total de Pedidos</div><div class="kpi" id="kpiTotal">0</div></div>
+      <div class="card"><div class="label">Em Andamento</div><div class="kpi" id="kpiPendentes">0</div></div>
+      <div class="card"><div class="label">Finalizados</div><div class="kpi" id="kpiEntregues">0</div></div>
+      <div class="card"><div class="label">Cancelados</div><div class="kpi" id="kpiCancelados">0</div></div>
+      <div class="card"><div class="label">Faturamento</div><div class="kpi" id="kpiRevenue">R$ 0,00</div></div>
+    </div>
+
+    <!-- Relatórios -->
+    <div class="card" style="margin-top:16px">
+      <div class="report-header">
+        <div class="report-title">Relatório de Pedidos</div>
+        <div class="export-buttons">
+          <button class="btn btn-success" onclick="exportPDF()">📄 PDF</button>
+          <button class="btn btn-secondary" onclick="exportExcel()">📊 Excel</button>
+        </div>
+      </div>
+      
+      <!-- Filtros de Período -->
+      <div class="period-filters">
+        <button class="period-btn active" onclick="setPeriod('all')">Todo Período</button>
+        <button class="period-btn" onclick="setPeriod('day')">Dia</button>
+        <button class="period-btn" onclick="setPeriod('week')">Semana</button>
+        <button class="period-btn" onclick="setPeriod('month')">Mês</button>
+        <button class="period-btn" onclick="setPeriod('90days')">90 Dias</button>
+        <button class="period-btn" onclick="setPeriod('custom')">Personalizado</button>
+      </div>
+      
+      <!-- Filtros Detalhados -->
+      <div class="filters" id="customFilters" style="display:none;">
+        <input type="date" id="dateStart" placeholder="Data inicial">
+        <input type="date" id="dateEnd" placeholder="Data final">
+        <select id="statusFilter">
+          <option value="">Todos os Status</option>
+          <option value="Em andamento">Em andamento</option>
+          <option value="Finalizado">Finalizado</option>
+          <option value="Cancelado">Cancelado</option>
+        </select>
+        <select id="cityFilter">
+          <option value="">Todas as Cidades</option>
+        </select>
+        <select id="stateFilter">
+          <option value="">Todos os Estados</option>
+        </select>
+        <select id="brandFilter">
+          <option value="">Todas as Marcas</option>
+        </select>
+        <select id="paymentFilter">
+          <option value="">Todas as Formas</option>
+        </select>
+      </div>
+      
+      <div class="actions">
+        <button class="btn" onclick="applyFilters()">🔍 Filtrar</button>
+        <button class="btn btn-secondary" onclick="clearFilters()">🗑️ Limpar</button>
+      </div>
+      
+      <!-- Tabela com scroll -->
+      <div class="table-wrapper">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th>Data/Hora</th>
+              <th>Nº Pedido</th>
+              <th>Marca Bateria</th>
+              <th>Modelo Bateria</th>
+              <th>Veículo</th>
+              <th>Endereço</th>
+              <th>Cidade</th>
+              <th>Estado</th>
+              <th>Parcelas</th>
+              <th>Pagamento</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Gráficos -->
+    <div class="charts">
+      <div class="chart-container">
+        <div class="chart-title">Estados Mais Vendidos</div>
+        <canvas id="chartStates"></canvas>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Cidades Mais Vendidas</div>
+        <canvas id="chartCities"></canvas>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Modelos Mais Vendidos por Amperagem</div>
+        <canvas id="chartModels"></canvas>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Marcas Mais Vendidas</div>
+        <canvas id="chartBrands"></canvas>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Dias da Semana Mais Vendidos</div>
+        <canvas id="chartWeekdays"></canvas>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Períodos do Dia Mais Vendidos</div>
+        <canvas id="chartDayPeriods"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Dados e utilitários =====
+    const POSSIBLE_KEYS = ['orders','pedidos','orders_v2'];
+    let dataStr = '[]';
+    for(const k of POSSIBLE_KEYS){ 
+      try{ 
+        const v = localStorage.getItem(k); 
+        if(v && v !== '[]'){ 
+          dataStr = v; 
+          break; 
+        } 
+      }catch(e){} 
+    }
+    const ALL = JSON.parse(dataStr || '[]');
+
+    const tbody = document.querySelector('#tbl tbody');
+    const elKpiT = document.getElementById('kpiTotal');
+    const elKpiP = document.getElementById('kpiPendentes');
+    const elKpiE = document.getElementById('kpiEntregues');
+    const elKpiC = document.getElementById('kpiCancelados');
+    const elKpiRev = document.getElementById('kpiRevenue');
+
+    let currentPeriod = 'all';
+    let filteredData = ALL.slice();
+
+    function money(v){ 
+      try{ 
+        return (Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+      }catch(e){
+        return 'R$ 0,00';
+      }
+    }
+    
+    function dateISO(d){ 
+      try{ 
+        return new Date(d).toISOString().slice(0,10);
+      }catch(e){ 
+        return ''; 
+      } 
+    }
+
+    function formatDateTime(d) {
+      try {
+        const date = new Date(d);
+        return date.toLocaleString('pt-BR');
+      } catch(e) {
+        return '';
+      }
+    }
+
+    // ===== Filtros de Período =====
+    function setPeriod(period) {
+      currentPeriod = period;
+      document.querySelectorAll('.period-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      const customFilters = document.getElementById('customFilters');
+      if (period === 'custom') {
+        customFilters.style.display = 'flex';
+      } else {
+        customFilters.style.display = 'none';
+        applyPeriodFilter();
+      }
+    }
+
+    function applyPeriodFilter() {
+      const now = new Date();
+      let startDate = null;
+      
+      switch(currentPeriod) {
+        case 'day':
+          startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          break;
+        case 'week':
+          startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+          break;
+        case 'month':
+          startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+          break;
+        case '90days':
+          startDate = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
+          break;
+        default:
+          startDate = null;
+      }
+      
+      if (startDate) {
+        filteredData = ALL.filter(o => {
+          const orderDate = new Date(o.created_at || o.date || Date.now());
+          return orderDate >= startDate;
+        });
+      } else {
+        filteredData = ALL.slice();
+      }
+      
+      updateDisplay();
+    }
+
+    // ===== KPIs =====
+    function computeKPIs(data){
+      let t=0, p=0, e=0, c=0, revenue=0;
+      data.forEach(o=>{
+        t++;
+        const st = o.status || 'Em andamento';
+        const price = Number(o.total || o.preco || o.price || (o.battery && o.battery.price) || 0);
+        revenue += price;
+        
+        if(st === 'Em andamento' || st === 'Pendente') p++;
+        else if(st === 'Finalizado' || st === 'Entregue') e++;
+        else if(st === 'Cancelado') c++;
+      });
+      
+      elKpiT.textContent = t;
+      elKpiP.textContent = p;
+      elKpiE.textContent = e;
+      elKpiC.textContent = c;
+      elKpiRev.textContent = money(revenue);
+    }
+
+    // ===== Tabela =====
+    function renderRows(data){
+      tbody.innerHTML = '';
+      
+      // Limita a 10 pedidos para visualização
+      const displayData = data.slice(0, 10);
+      
+      displayData.forEach((o, idx) => {
+        const tr = document.createElement('tr');
+        
+        const veh = o.vehicle ? 
+          `${o.vehicle.marca||''} ${o.vehicle.modelo||''} ${o.vehicle.ano||''} ${o.vehicle.versao||''}`.trim() : 
+          (o.veiculo || '-');
+        
+        const price = o.total || o.preco || o.price || (o.battery && o.battery.price) || 0;
+        const st = o.status || 'Em andamento';
+        const brand = (o.battery && o.battery.brand) || o.marca || '-';
+        const model = (o.battery && o.battery.code) || o.modelo || '-';
+        const address = o.address ? 
+          `${o.address.street || ''}, ${o.address.number || ''}`.trim() : 
+          (o.endereco || '-');
+        const city = o.city || o.cidade || '-';
+        const state = o.state || o.estado || '-';
+        const installments = (o.payment && o.payment.installments) || o.parcelas || 'À vista';
+        const paymentType = getPaymentLabel(o.payment ? o.payment.type : o.pagamento);
+        
+        tr.innerHTML = `
+          <td>${formatDateTime(o.created_at || o.date || Date.now())}</td>
+          <td>#${o.id || idx + 1}</td>
+          <td>${brand}</td>
+          <td>${model}</td>
+          <td>${veh}</td>
+          <td>${address}</td>
+          <td>${city}</td>
+          <td>${state}</td>
+          <td>${installments}</td>
+          <td>${paymentType}</td>
+          <td>
+            <select class="status-select" data-idx="${idx}">
+              <option ${st==='Em andamento'?'selected':''}>Em andamento</option>
+              <option ${st==='Finalizado'?'selected':''}>Finalizado</option>
+              <option ${st==='Cancelado'?'selected':''}>Cancelado</option>
+            </select>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+      
+      // Event listeners para mudança de status
+      tbody.querySelectorAll('select').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const i = Number(e.target.getAttribute('data-idx'));
+          if (ALL[i]) {
+            ALL[i].status = e.target.value;
+            localStorage.setItem('orders', JSON.stringify(ALL));
+            applyFilters();
+          }
+        });
+      });
+    }
+
+    function getPaymentLabel(type) {
+      switch(type) {
+        case 'credito': return 'Cartão de crédito';
+        case 'debito': return 'Cartão de débito';
+        case 'pix': return 'PIX';
+        case 'dinheiro': return 'Dinheiro';
+        default: return type || '-';
+      }
+    }
+
+    // ===== Filtros =====
+    function populateFilterOptions() {
+      const cities = [...new Set(ALL.map(o => o.city || o.cidade).filter(Boolean))];
+      const states = [...new Set(ALL.map(o => o.state || o.estado).filter(Boolean))];
+      const brands = [...new Set(ALL.map(o => (o.battery && o.battery.brand) || o.marca).filter(Boolean))];
+      const payments = [...new Set(ALL.map(o => getPaymentLabel(o.payment ? o.payment.type : o.pagamento)).filter(Boolean))];
+      
+      populateSelect('cityFilter', cities);
+      populateSelect('stateFilter', states);
+      populateSelect('brandFilter', brands);
+      populateSelect('paymentFilter', payments);
+    }
+
+    function populateSelect(id, options) {
+      const select = document.getElementById(id);
+      const currentValue = select.value;
+      select.innerHTML = select.children[0].outerHTML; // Mantém a primeira opção
+      
+      options.forEach(option => {
+        const opt = document.createElement('option');
+        opt.value = option;
+        opt.textContent = option;
+        select.appendChild(opt);
+      });
+      
+      select.value = currentValue;
+    }
+
+    function applyFilters(){
+      let view = ALL.slice();
+      
+      // Aplicar filtro de período primeiro
+      if (currentPeriod !== 'all' && currentPeriod !== 'custom') {
+        applyPeriodFilter();
+        view = filteredData.slice();
+      } else if (currentPeriod === 'custom') {
+        const d1 = document.getElementById('dateStart').value || '';
+        const d2 = document.getElementById('dateEnd').value || '';
+        
+        if(d1){
+          view = view.filter(o => new Date(o.created_at || o.date || Date.now()) >= new Date(d1));
+        }
+        if(d2){
+          view = view.filter(o => new Date(o.created_at || o.date || Date.now()) <= new Date(d2+'T23:59:59'));
+        }
+      }
+      
+      // Aplicar outros filtros
+      const st = document.getElementById('statusFilter').value || '';
+      const city = document.getElementById('cityFilter').value || '';
+      const state = document.getElementById('stateFilter').value || '';
+      const brand = document.getElementById('brandFilter').value || '';
+      const payment = document.getElementById('paymentFilter').value || '';
+      
+      if(st){
+        view = view.filter(o => (o.status || 'Em andamento') === st);
+      }
+      if(city){
+        view = view.filter(o => (o.city || o.cidade) === city);
+      }
+      if(state){
+        view = view.filter(o => (o.state || o.estado) === state);
+      }
+      if(brand){
+        view = view.filter(o => ((o.battery && o.battery.brand) || o.marca) === brand);
+      }
+      if(payment){
+        view = view.filter(o => getPaymentLabel(o.payment ? o.payment.type : o.pagamento) === payment);
+      }
+      
+      filteredData = view;
+      updateDisplay();
+    }
+
+    function clearFilters(){
+      document.getElementById('dateStart').value = '';
+      document.getElementById('dateEnd').value = '';
+      document.getElementById('statusFilter').value = '';
+      document.getElementById('cityFilter').value = '';
+      document.getElementById('stateFilter').value = '';
+      document.getElementById('brandFilter').value = '';
+      document.getElementById('paymentFilter').value = '';
+      
+      // Reset period to all
+      currentPeriod = 'all';
+      document.querySelectorAll('.period-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector('.period-btn').classList.add('active');
+      document.getElementById('customFilters').style.display = 'none';
+      
+      filteredData = ALL.slice();
+      updateDisplay();
+    }
+
+    function updateDisplay() {
+      computeKPIs(filteredData);
+      renderRows(filteredData);
+      drawCharts(filteredData);
+    }
+
+    // ===== Export Functions =====
+    function exportPDF() {
+      // Implementação básica - pode ser expandida
+      window.print();
+    }
+
+    function exportExcel() {
+      const rows = [['Data/Hora','Nº Pedido','Marca Bateria','Modelo Bateria','Veículo','Endereço','Cidade','Estado','Parcelas','Pagamento','Status']];
+      
+      filteredData.forEach(o => {
+        const veh = o.vehicle ? 
+          `${o.vehicle.marca||''} ${o.vehicle.modelo||''} ${o.vehicle.ano||''} ${o.vehicle.versao||''}`.trim() : 
+          (o.veiculo || '-');
+        const brand = (o.battery && o.battery.brand) || o.marca || '-';
+        const model = (o.battery && o.battery.code) || o.modelo || '-';
+        const address = o.address ? 
+          `${o.address.street || ''}, ${o.address.number || ''}`.trim() : 
+          (o.endereco || '-');
+        const city = o.city || o.cidade || '-';
+        const state = o.state || o.estado || '-';
+        const installments = (o.payment && o.payment.installments) || o.parcelas || 'À vista';
+        const paymentType = getPaymentLabel(o.payment ? o.payment.type : o.pagamento);
+        
+        rows.push([
+          formatDateTime(o.created_at || o.date || Date.now()),
+          `#${o.id || ''}`,
+          brand,
+          model,
+          veh,
+          address,
+          city,
+          state,
+          installments,
+          paymentType,
+          o.status || 'Em andamento'
+        ]);
+      });
+      
+      const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'relatorio-pedidos.csv';
+      a.click();
+    }
+
+    // ===== Gráficos =====
+    let charts = {};
+
+    function groupBy(arr, getKey){
+      const m = new Map();
+      arr.forEach(x => {
+        const k = getKey(x);
+        if (k) m.set(k, (m.get(k) || 0) + 1);
+      });
+      return m;
+    }
+
+    function drawCharts(data) {
+      // Destruir gráficos existentes
+      Object.values(charts).forEach(chart => {
+        if (chart) chart.destroy();
+      });
+
+      // Estados
+      const gStates = groupBy(data, o => o.state || o.estado);
+      const stateLabels = Array.from(gStates.keys()).slice(0, 10);
+      const stateVals = stateLabels.map(k => gStates.get(k));
+
+      charts.states = new Chart(document.getElementById('chartStates').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: stateLabels,
+          datasets: [{
+            label: 'Vendas por Estado',
+            data: stateVals,
+            backgroundColor: '#0054a6'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // Cidades
+      const gCities = groupBy(data, o => o.city || o.cidade);
+      const cityLabels = Array.from(gCities.keys()).slice(0, 10);
+      const cityVals = cityLabels.map(k => gCities.get(k));
+
+      charts.cities = new Chart(document.getElementById('chartCities').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: cityLabels,
+          datasets: [{
+            label: 'Vendas por Cidade',
+            data: cityVals,
+            backgroundColor: '#6a1b9a'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // Modelos por Amperagem
+      const gModels = groupBy(data, o => {
+        const model = (o.battery && o.battery.code) || o.modelo || '';
+        const amp = (o.battery && o.battery.amperage) || o.amperagem || '';
+        return amp ? `${model} (${amp}A)` : model;
+      });
+      const modelLabels = Array.from(gModels.keys()).slice(0, 10);
+      const modelVals = modelLabels.map(k => gModels.get(k));
+
+      charts.models = new Chart(document.getElementById('chartModels').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: modelLabels,
+          datasets: [{
+            label: 'Vendas por Modelo',
+            data: modelVals,
+            backgroundColor: '#28a745'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // Marcas
+      const gBrands = groupBy(data, o => (o.battery && o.battery.brand) || o.marca);
+      const brandLabels = Array.from(gBrands.keys()).slice(0, 10);
+      const brandVals = brandLabels.map(k => gBrands.get(k));
+
+      charts.brands = new Chart(document.getElementById('chartBrands').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: brandLabels,
+          datasets: [{
+            label: 'Vendas por Marca',
+            data: brandVals,
+            backgroundColor: '#dc3545'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // Dias da semana
+      const weekdays = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+      const gWeekdays = groupBy(data, o => {
+        const date = new Date(o.created_at || o.date || Date.now());
+        return weekdays[date.getDay()];
+      });
+      const weekdayVals = weekdays.map(day => gWeekdays.get(day) || 0);
+
+      charts.weekdays = new Chart(document.getElementById('chartWeekdays').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: weekdays,
+          datasets: [{
+            label: 'Vendas por Dia da Semana',
+            data: weekdayVals,
+            backgroundColor: '#fd7e14'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // Períodos do dia
+      const gPeriods = groupBy(data, o => {
+        const date = new Date(o.created_at || o.date || Date.now());
+        const hour = date.getHours();
+        if (hour >= 6 && hour < 12) return 'Manhã';
+        if (hour >= 12 && hour < 18) return 'Tarde';
+        if (hour >= 18 && hour < 24) return 'Noite';
+        return 'Madrugada';
+      });
+      const periodLabels = ['Manhã', 'Tarde', 'Noite', 'Madrugada'];
+      const periodVals = periodLabels.map(period => gPeriods.get(period) || 0);
+
+      charts.periods = new Chart(document.getElementById('chartDayPeriods').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: periodLabels,
+          datasets: [{
+            label: 'Vendas por Período',
+            data: periodVals,
+            backgroundColor: '#20c997'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', function() {
+      populateFilterOptions();
+      applyFilters();
+    });
+  </script>
+</body>
+</html>
+

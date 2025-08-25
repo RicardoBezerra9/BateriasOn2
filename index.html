@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Atualiza o título da guia do navegador para refletir o projeto -->
+    <title>Projeto 1 – Bateria certa para seu carro</title>
+    <!-- Define o ícone da guia do navegador para uma bateria -->
+    <link rel="icon" type="image/png" href="assets/icons/battery.svg" />
+    <!-- Carrega estilos principais -->
+    <link rel="stylesheet" href="style.css?v=4" />
+    <!-- Estilos complementares para garantir que o layout do cartão siga o modelo de referência -->
+    <link rel="stylesheet" href="override.css?v=6" />
+    <!-- Correções de layout para fluxo automático -->
+    <link rel="stylesheet" href="layout-fixes.css?v=1" />
+    <!-- Botão flutuante para acesso ao painel -->
+    <style>.btn-painel{position:fixed;left:16px;bottom:16px;background:#6a1b9a;color:#fff;border:none;border-radius:10px;padding:12px 16px;box-shadow:0 6px 18px rgba(0,0,0,.15);font-weight:700;letter-spacing:.2px;cursor:pointer;z-index:9999} .btn-painel:hover{filter:brightness(1.05)}</style>
+</head>
+  <body>
+    <!-- Header com logotipo e botão de ação principal -->
+    <header class="header">
+      <div class="container header-content">
+        <div class="logo">
+          <!-- Ao clicar no logotipo, volta ao início da página -->
+          <a href="index.html" style="display:inline-block;">
+            <img src="logo_baterias1.jpeg" alt="Logomarca Baterias 1" />
+          </a>
+        </div>
+        <!-- Link para a seção de dúvidas e botão de chamada principal -->
+        <nav style="display:flex; align-items:center; gap:1rem;">
+          <a href="#faq" style="color:#fff; font-weight:600; text-decoration:none;">Dúvidas?</a>
+          <button class="btn btn-primary" id="ctaStart" aria-label="Peça agora">Peça agora</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Seção de hero com a proposta de valor -->
+    <section class="hero">
+      <div class="container">
+        <h1>A bateria certa para seu carro</h1>
+        <p class="highlight">Pague somente na entrega</p>
+        <div class="hero-actions">
+          <!-- Botões da seção hero com rótulos acessíveis -->
+          <button class="btn btn-primary" id="heroOrder" aria-label="Peça agora">Peça agora</button>
+          <button class="btn btn-secondary" id="heroPrices" aria-label="Confira os preços">Confira os preços</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção explicando o passo a passo do serviço -->
+    <section class="steps">
+      <div class="container">
+        <h2>Precisando de bateria para o seu carro?</h2>
+        <div class="step-list">
+          <div class="step-item">
+            <span class="step-number">1</span>
+            <!-- Ajuste: removido "local da entrega" para simplificar o passo -->
+            <p>Selecione a cidade e o modelo do veículo</p>
+          </div>
+          <div class="step-item">
+            <span class="step-number">2</span>
+            <p>Finalize o pedido e o pagamento será somente na entrega</p>
+          </div>
+          <div class="step-item">
+            <span class="step-number">3</span>
+            <p>A Bateria 1 vai até você com entrega e instalação grátis</p>
+          </div>
+        </div>
+        <!-- Botão de pedido na seção de etapas com rótulo acessível -->
+        <button class="btn btn-primary" id="stepsOrder" aria-label="Peça agora">Peça agora</button>
+      </div>
+    </section>
+
+    <!-- Modal de seleção de cidade e veículo -->
+    <div id="selectionModal" class="modal hidden">
+      <div class="modal-content">
+        <!-- Botão para fechar o modal com rótulo acessível -->
+        <button class="modal-close" id="closeSelection" aria-label="Fechar seleção">×</button>
+<h3>Informe sua cidade</h3>
+
+<div class="field-group city-group">
+  <input
+    type="text"
+    id="cityInput"
+    placeholder="Buscar cidades"
+    list="cityList"
+  />
+  <datalist id="cityList"></datalist>
+
+  <!-- Botão apenas com ícone -->
+    <button type="button" class="btn btn-primary btn-icon" id="useLocation" title="Usar minha localização">
+      <!-- Usa o ícone de pino para representar localização -->
+      <img src="./assets/icons/pin.svg" alt="Localização" />
+    </button>
+</div>
+
+<h3>Informe seu veículo</h3>
+
+        <div class="field-group">
+          <input
+            type="text"
+            id="vehicleInput"
+            placeholder="Marca, modelo, ano e versão"
+            list="vehicleList"
+            autocomplete="off"
+          />
+          <datalist id="vehicleList"></datalist>
+        </div>
+        <!-- Botão para confirmar o veículo selecionado com rótulo acessível -->
+        <button class="btn btn-primary" id="selectVehicle" aria-label="Selecionar veículo">Selecionar</button>
+      </div>
+    </div>
+
+    <!-- Seção de cartão de bateria e formulário de pedido -->
+    <section id="orderSection" class="order-section hidden">
+      <div class="container">
+        <div class="order-container">
+          <!-- Cartão de bateria fica fixo na lateral -->
+          <div id="batteryCard" class="battery-card"></div>
+          <!-- Painel de formulários -->
+          <div class="order-form-panel">
+            <!-- Barra de progresso horizontal com rótulos -->
+            <div class="progress">
+              <div class="progress-step" data-step="1">
+                <span class="circle">1</span>
+                <span class="label">Seus dados</span>
+              </div>
+              <div class="progress-step" data-step="2">
+                <span class="circle">2</span>
+                <span class="label">Endereço de entrega</span>
+              </div>
+              <div class="progress-step" data-step="3">
+                <span class="circle">3</span>
+                <span class="label">Pagamento</span>
+              </div>
+            </div>
+            <form id="orderForm">
+              <div class="form-step" data-step="1">
+                <h3>Peça agora. Entrega e instalação grátis!</h3>
+                <div class="field-group">
+                  <label>
+                    <input
+                      type="radio"
+                      name="deliveryTime"
+                      value="45min"
+                      checked
+                    />
+                    Receber em até 45 minutos
+                  </label>
+                  <label>
+                    <input
+                      type="radio"
+                      name="deliveryTime"
+                      value="agendar"
+                    />
+                    Agendar entrega
+                  </label>
+                </div>
+                <!-- Campos adicionais para agendamento, ocultos por padrão -->
+                <div id="scheduleFields" class="hidden">
+                  <div class="field-group">
+                    <label for="scheduleDate">Data:</label>
+                    <input type="date" id="scheduleDate" />
+                  </div>
+                    <div class="field-group">
+                      <label for="scheduleTime">Horário:</label>
+                      <input type="time" id="scheduleTime" />
+                    </div>
+                    <!-- Removido grupo de localização (mesmo endereço/decidir depois) conforme solicitado -->
+                </div>
+                <div class="field-group">
+                  <input type="text" id="name" placeholder="Nome *" required />
+                </div>
+                <div class="field-group">
+                  <input type="tel" id="phone" placeholder="Telefone *" required />
+                </div>
+                <div class="field-group">
+                  <input type="email" id="email" placeholder="Email *" required />
+                </div>
+                <!-- Botão para avançar ao passo 2 (endereço) com rótulo acessível -->
+                <button type="button" class="btn btn-primary" id="toStep2" aria-label="Avançar para endereço">
+                  Preencher endereço
+                </button>
+              </div>
+              <div class="form-step" data-step="2">
+                <h3>Receba em até 45&nbsp;minutos.</h3>
+                <div class="field-group">
+                  <input
+                    type="text"
+                    id="address"
+                    placeholder="Endereço, Rua ou Estabelecimento *"
+                    required
+                  />
+                </div>
+                <div class="field-group">
+                  <input type="text" id="number" placeholder="Número *" required />
+                </div>
+                <div class="field-group">
+                  <input type="text" id="neighborhood" placeholder="Bairro *" required />
+                </div>
+                <div class="field-group">
+                  <input
+                    type="text"
+                    id="complement"
+                    placeholder="Complemento / Ponto de referência"
+                  />
+                </div>
+                <!-- Botão para avançar ao passo 3 (pagamento) com rótulo acessível -->
+                <button type="button" class="btn btn-primary" id="toStep3" aria-label="Avançar para pagamento">
+                  Selecionar forma de pagamento
+                </button>
+              </div>
+              <div class="form-step" data-step="3">
+                <h3>Pague somente na entrega.</h3>
+                <div class="field-group">
+                  <label>
+                    <input type="radio" name="payment" value="credito" checked />
+                    Cartão de crédito
+                  </label>
+                  <label>
+                    <input type="radio" name="payment" value="debito" />
+                    Cartão de débito
+                  </label>
+                  <label>
+                    <input type="radio" name="payment" value="dinheiro" />
+                    Dinheiro
+                  </label>
+                  <label>
+                    <input type="radio" name="payment" value="pix" />
+                    PIX
+                  </label>
+                </div>
+                <div class="field-group">
+                  <select id="cardFlag">
+                    <option value="MasterCard">MasterCard</option>
+                    <option value="Visa">Visa</option>
+                    <option value="Elo">Elo</option>
+                    <option value="American Express">American Express</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <select id="installments">
+                    <!-- opções serão preenchidas via JS conforme preço -->
+                  </select>
+                </div>
+                <div class="field-group">
+                  <input type="text" id="document" placeholder="CPF/CNPJ *" required />
+                </div>
+                <!-- Informativo sobre a devolução da bateria inservível -->
+                <p class="battery-return-note">Venda condicionada à devolução da bateria inservível.</p>
+                <!-- Grupo separado para ações do passo 3 -->
+                <div class="form-actions">
+                  <!-- Botão de submissão do pedido com rótulo acessível -->
+                  <button type="submit" class="btn btn-primary" aria-label="Solicitar entrega">
+                    Solicitar entrega
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <!-- Script de pedido gerado -->
+        <div id="orderSummary" class="order-summary hidden"></div>
+      </div>
+    </section>
+
+    <!-- Seção de dúvidas e ajuda -->
+    <section class="faq">
+      <div class="container">
+        <h2>Dúvidas? Nós te ajudamos!</h2>
+        <div class="faq-item">
+          <button type="button" class="faq-question">Não encontrei a bateria para o meu carro. E agora?</button>
+          <div class="faq-answer">
+            <p>Clique em "Falar no WhatsApp" que nossa equipe identifica e recomenda a melhor opção. Trabalhamos com todas as marcas e modelos (Chevrolet, Volkswagen, Fiat, Toyota, Hyundai e muitos outros).</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">E se o problema não for bateria?</button>
+          <div class="faq-answer">
+            <p>Avaliamos gratuitamente no local: teste de carga, alternador, fuga de corrente e conectores.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">Como faço para realizar o pagamento?</button>
+          <div class="faq-answer">
+            <p>Pagamento na entrega: cartão, PIX ou dinheiro. Emitimos nota fiscal.</p>
+          </div>
+        </div>
+
+        <!-- Perguntas frequentes adicionais -->
+        <div class="faq-item">
+          <button type="button" class="faq-question">Quero desistir da minha compra. Como faço?</button>
+          <div class="faq-answer">
+            <p>Solicite o cancelamento do pedido entrando em contato diretamente com o WhatsApp do Site ou no Acompanhamento de Pedido, clicando em falar com especialista. O cancelamento gratuito só poderá ser realizado caso o entregador ainda não tenha chegado ao endereço solicitado; caso ele já esteja a caminho, será cobrado o deslocamento ao local no valor fixo de R$ 50,00.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">Garantia do produto?</button>
+          <div class="faq-answer">
+            <p>A sua bateria é garantida contra defeitos de fabricação de acordo com o certificado de garantia. Após a emissão da Nota Fiscal e o preenchimento do Certificado de Garantia no ato da entrega/instalação, a garantia legal é ativada e, após os 03 meses, passa a vigorar a garantia contratual fornecida pela marca adquirida. No certificado de garantia, entregue junto com a bateria, constam todos os locais de assistência técnica da marca e os contatos.</p>
+            <p>É importante conservar o certificado de garantia, pois ele será necessário caso você precise acioná-la.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">A bateria pifou, talvez esteja na garantia, como faço?</button>
+          <div class="faq-answer">
+            <p>Para todas as marcas, legalmente o cliente deve se deslocar até a assistência técnica autorizada, levando a bateria e, se possível, o veículo onde ela foi instalada, juntamente com o certificado de garantia e a nota fiscal.</p>
+            <p>Se não for possível se deslocar:</p>
+            <ul>
+              <li>Enviaremos um técnico de uma loja parceira para uma avaliação a domicílio pelo valor de R$ 50,00.</li>
+              <li>Se a bateria estiver apenas descarregada (mau uso), você poderá optar pelo procedimento de recarga (R$ 30,00). O técnico levará a bateria para recarga e deixará uma provisória; depois você vai à loja parceira para fazer a substituição.</li>
+              <li>Se a bateria apresentar defeito de fabricação, o técnico ligará o veículo para que você possa ir até a assistência técnica.</li>
+            </ul>
+            <p><strong>Importante:</strong> cada tipo de garantia (legal e/ou contratual) tem termos diferentes. Em geral, qualquer produto dentro da garantia deve ser levado pelo consumidor à assistência técnica autorizada. Se não houver assistência na sua cidade e o produto estiver na garantia legal, deve ser levado à revenda indicada pela central de atendimento. Se estiver na garantia contratual, o envio da bateria fica por conta do consumidor, exceto se for constatado defeito de fabricação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+      <div class="container">
+        <p style="font-weight:600;">Pagamento apenas na entrega, com o lojista.</p>
+        <p style="margin-bottom:0.5rem;">Formas de pagamento:</p>
+        <div class="payment-icons" style="display:flex; gap:1rem; align-items:center; margin-bottom:0.5rem;">
+          <!-- Ícones representando cada forma de pagamento: crédito, débito, dinheiro e PIX -->
+          <img src="assets/icons/card.svg" alt="Cartão de crédito" width="24" height="24" />
+          <img src="assets/icons/card.svg" alt="Cartão de débito" width="24" height="24" />
+          <img src="assets/icons/card.svg" alt="Dinheiro" width="24" height="24" />
+          <img src="assets/icons/card.svg" alt="PIX" width="24" height="24" />
+        </div>
+        <p>Atendimento 24h | contato@baterias1.com</p>
+        <p>Venda condicionada à devolução da bateria inservível (CONAMA 401/2008)</p>
+        <p>&copy; 2025 Baterias1. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Dados das baterias carregados como script para evitar problemas de CORS -->
+    <script src="bateriasData.js?v=4"></script>
+    <script src="script.js?v=5"></script>
+    <!-- Botão flutuante para contato via WhatsApp (este link será ativado no JS quando for necessário) -->
+    <!-- Botão flutuante fixo para contato via WhatsApp -->
+    <a
+      href="https://wa.me/5511970901461"
+      id="whatsappButton"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contato via WhatsApp"
+    >
+      <img src="whatsapp.svg" alt="WhatsApp" />
+    </a>
+
+    <!-- Botão do painel oculto no site público -->
+    <a class="btn-painel" href="./login.html" aria-label="Abrir painel (login)" style="display:none;">Painel</a>
+    <!-- Removidos scripts não existentes que causavam erros (autocomplete e enhancements) -->
+  </body>
+</html>

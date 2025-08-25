@@ -1,0 +1,1285 @@
+/* Importa a fonte Poppins em vários pesos para aderir ao layout de referência
+   do card fornecido pelo cliente. Caso a fonte não carregue, será usada a fonte
+   padrão do sistema. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* Definições globais */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Paleta de cores e variáveis globais
+ *
+ * As cores abaixo são usadas para padronizar o layout dos cartões de bateria. Ajuste
+ * os valores conforme necessário para aproximar os tons do card modelo fornecido
+ * pelo cliente.
+ */
+:root {
+  --brand-blue: #1E5CBF;
+  --brand-green: #009B4E;
+  --brand-grey: #8B8B8B;
+  --highlight-orange: #F6A625;
+  --dark-blue: #153F82;
+  --text-blue: #294B74;
+  --bg-light: #F5FAFF;
+  --border-color: #E8EEF6;
+}
+
+/* Classe utilitária para ocultar elementos dinamicamente */
+.hidden {
+  display: none !important;
+}
+
+body {
+  /* Define a família Poppins como padrão para todo o site, garantindo
+     consistência tipográfica com o card modelo. Se a fonte não estiver
+     disponível, o navegador usará uma fonte de fallback do sistema. */
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+
+  /* Reduzindo padding superior para compensar header menor */
+  padding-top: 2rem;
+}
+
+/* Estilos para a página de login */
+.login-page {
+  background: #f5faff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.login-form {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  width: 90%;
+  max-width: 400px;
+  color: #003d79;
+}
+
+.login-form h2 {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.login-form .field-group {
+  margin-bottom: 1rem;
+}
+
+.login-form .field-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccd6e6;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.auth-toggle {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.auth-toggle a {
+  color: #0054a6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-toggle a:hover {
+  text-decoration: underline;
+}
+
+.social-buttons {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Botões de redes sociais */
+.btn-google {
+  background: #4285f4;
+  color: #fff;
+}
+
+.btn-facebook {
+  background: #4267B2;
+  color: #fff;
+}
+
+.btn-apple {
+  background: #000;
+  color: #fff;
+}
+
+.container {
+  /* Aumentamos a largura da página para ocupar praticamente toda a largura disponível. */
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Header */
+.header {
+  /* Atualiza o gradiente do cabeçalho para tons de azul, aproximando da identidade visual do Moura Fácil */
+  background: linear-gradient(90deg, #003d79, #0054a6);
+  color: #fff;
+  /* Reduzindo altura pela metade conforme solicitado */
+  padding: 0.125rem 0;
+  min-height: 20px;
+
+  /* Torna o cabeçalho fixo no topo da página. Usamos position: fixed para
+     que o cabeçalho permaneça visível durante a navegação. A largura
+     padrão ocupa todo o viewport e um índice z alto garante que o header
+     fique acima do restante do conteúdo. */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* Altura do cabeçalho em dispositivos menores (até 600px) */
+@media (max-width: 600px) {
+  .header {
+    min-height: 19px;
+    padding: 0.125rem 0;
+  }
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Ajustes específicos para o botão "Peça agora" no cabeçalho para que
+   não fique alto demais. Mantém a frase em uma única linha e reduz
+   as dimensões sem alterar o tamanho da fonte. */
+.header .btn-primary {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+
+/* =============================================================
+ * Estilos específicos para os cartões de bateria e opções
+ *
+ * Essas classes definem a aparência dos cartões de opção (Moura, Heliar, Econômica)
+ * e do cartão final exibido após a seleção. Elas seguem o visual do card modelo
+ * fornecido pelo cliente, com foco em tipografia Poppins, cores institucionais,
+ * espaçamentos equilibrados e elementos como tarjas de marca e faixas de desconto.
+ */
+
+/* Container que agrupa as opções de bateria lado a lado no desktop e empilha no mobile */
+.battery-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Estilo base do cartão de opção */
+.battery-card {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+  /* Uniform padding to reduce vertical space and align with reference card */
+  padding: 0.8rem;
+  /* Ajustando para usar todo o espaço lateral no desktop */
+  flex: 1 1 calc(33.333% - 0.67rem);
+  min-width: 280px;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  /* Espaço inferior reduzido para diminuir a altura total do cartão */
+  margin-bottom: 0.8rem;
+}
+
+.battery-card.selected {
+  border-color: var(--highlight-orange);
+  box-shadow: 0 0 0 3px rgba(246, 166, 37, 0.3);
+}
+
+/* Tarja de marca no topo do cartão */
+.brand-ribbon {
+  width: 100%;
+  border-radius: 12px 12px 0 0;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  /* Remove margens negativas para que a tarja tenha a mesma largura
+     e alinhamento da faixa de desconto */
+  margin: 0 0 0.5rem;
+}
+.brand-moura {
+  background-color: var(--brand-blue);
+}
+.brand-heliar {
+  background-color: var(--brand-green);
+}
+.brand-econômica,
+.brand-economica {
+  background-color: var(--brand-grey);
+}
+
+/* Cabeçalho com imagem da bateria e preços */
+.battery-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.battery-card-header .battery-image {
+  width: 80px;
+  height: auto;
+  object-fit: contain;
+}
+.battery-pricing .installments {
+  font-size: 0.8rem;
+  color: var(--dark-blue);
+  margin-bottom: 0.1rem;
+}
+.battery-pricing .installments .highlight-orange {
+  color: var(--highlight-orange);
+  font-weight: 700;
+}
+.battery-pricing .battery-price {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--brand-blue);
+  margin-bottom: 0.1rem;
+}
+.battery-pricing .battery-cash {
+  font-size: 0.8rem;
+  color: var(--text-blue);
+}
+
+/* Ajustes para a linha "valor à vista" em duas linhas */
+.battery-pricing .cash-label {
+  font-size: 0.7rem;
+  color: var(--text-blue);
+}
+.battery-pricing .cash-price {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+/* Faixa de desconto via PIX/dinheiro */
+.battery-discount-row {
+  display: flex;
+  align-items: center;
+  background-color: var(--highlight-orange);
+  color: var(--dark-blue);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  margin: 0.4rem 0;
+}
+.battery-discount-row .discount-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Linha de especificações (modelo e amperagem) */
+.battery-specs-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--dark-blue);
+  margin-bottom: 0.4rem;
+}
+.battery-specs-row strong {
+  font-weight: 600;
+  color: var(--dark-blue);
+}
+
+/* Linhas de cidade e veículo */
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f4f7fc;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  color: var(--dark-blue);
+  margin-bottom: 0.3rem;
+}
+.info-row .info-left {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.info-row .info-icon {
+  /* Aumenta tamanho do ícone para exibir melhor a logo da montadora */
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.edit-btn {
+  background-color: #dde9ff;
+  color: var(--dark-blue);
+  border: none;
+  border-radius: 8px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+/* Lista de benefícios */
+.battery-features-list {
+  list-style: none;
+  margin: 0.4rem 0;
+  padding: 0;
+}
+.battery-features-list .feature-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--dark-blue);
+  margin-bottom: 0.3rem;
+}
+.battery-features-list .feature-row img {
+  /* Aumenta tamanho dos ícones dos benefícios para melhor visibilidade */
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  margin-top: 2px;
+}
+.highlight-orange {
+  color: var(--highlight-orange);
+  font-weight: 600;
+}
+
+/* Botão de seleção de bateria */
+.battery-card .btn-order-battery {
+  width: 100%;
+  background-color: var(--highlight-orange);
+  color: var(--dark-blue);
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 0.4rem;
+  transition: background-color 0.2s ease;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+.battery-card .btn-order-battery:hover {
+  background-color: #d8901d;
+}
+
+/* Cartão único (após a seleção) reaproveita os mesmos estilos básicos de cartão de opção, com pequenas diferenças de layout */
+.battery-card-single {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Responsividade: em telas menores, os cartões ocupam largura total */
+@media (max-width: 768px) {
+  .battery-card {
+    flex: 1 1 100%;
+    min-width: unset;
+  }
+  
+  .battery-options {
+    flex-direction: column;
+  }
+}
+
+.logo img {
+  height: 48px;
+}
+
+/* Botões */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: opacity 0.2s ease;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  /* Botão principal com gradiente azul */
+  background: linear-gradient(90deg, #003d79, #0054a6);
+  color: #fff;
+}
+
+.btn-secondary {
+  /* Botão secundário em azul acinzentado */
+  background: #6c7fa9;
+  color: #fff;
+}
+
+/* Hero section */
+.hero {
+  /* Hero com gradiente azul escuro para criar contraste e reforçar identidade visual */
+  background: linear-gradient(180deg, #003d79, #0054a6);
+  color: #fff;
+  padding: 4rem 0 5rem 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero .highlight {
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  /* Destaque em amarelo dourado similar à cor de destaque do site base */
+  color: #f9c806;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* Steps section */
+.steps {
+  /* Seção de etapas com fundo claro e texto azul */
+  background: #f5faff;
+  color: #003d79;
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.steps h2 {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  /* Cartões de etapas em fundo branco com borda suave */
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid #dbe6ff;
+}
+
+.step-number {
+  /* Número das etapas em círculo dourado com texto azul escuro */
+  background: #f9c806;
+  color: #003d79;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+/* Modal de seleção */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 6px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 480px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Reduz o espaçamento vertical entre grupos de campos para diminuir a altura total do formulário */
+/* Reduz ainda mais o espaço vertical entre campos para que os formulários caibam melhor em telas menores */
+.field-group {
+  margin-bottom: 0.5rem;
+}
+
+.field-group input,
+.field-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.suggestions {
+  list-style: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  max-height: 150px;
+  overflow-y: auto;
+  margin-top: 0;
+  padding: 0;
+}
+
+.suggestions li {
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.suggestions li:hover {
+  background: #eee;
+}
+
+/* Seção de pedido */
+.order-section {
+  padding: 3rem 0;
+  background: #f5f5f5;
+}
+
+.order-section.hidden {
+  display: none;
+}
+
+
+.progress {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.progress-step {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+}
+
+.progress-step.active {
+  background: #e0c36d;
+  color: #000;
+}
+
+.form-step {
+  display: none;
+}
+
+.form-step.active {
+  display: block;
+}
+
+.checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Sumário do pedido */
+.order-summary {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-top: 1rem;
+}
+
+.order-summary.hidden {
+  display: none;
+}
+
+/* Botão flutuante de WhatsApp */
+.whatsapp-link {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: #25d366;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  z-index: 1001;
+  transition: opacity 0.2s ease;
+}
+
+.whatsapp-link:hover {
+  opacity: 0.9;
+}
+
+/* Ajustes para o modal de seleção para combinar com o tema escuro e melhorar legibilidade */
+/* Modal claro */
+.modal-content {
+  background: #ffffff;
+  color: #003d79;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.modal-content h3 {
+  margin-bottom: 0.5rem;
+  color: #003d79;
+  font-weight: 500;
+}
+.modal-content .field-group input,
+.modal-content .field-group select {
+  background: #f9fbff;
+  color: #003d79;
+  border: 1px solid #ccd6e6;
+  border-radius: 6px;
+}
+.modal-content .field-group input::placeholder {
+  color: #7c8aa7;
+}
+.modal-content .btn {
+  background: #0054a6;
+  color: #fff;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Estilos adicionais e sobrescritos para o tema escuro e layout atualizado */
+/* Estes estilos são definidos ao final do arquivo para garantir que
+   prevaleçam sobre os estilos básicos definidos anteriormente. */
+
+/* Tema claro geral */
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: #f5faff;
+  color: #333;
+}
+
+/* Cabeçalho claro */
+.header {
+  background: #ffffff;
+  color: #0054a6;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Botão primário azul */
+.btn-primary {
+  background: #0054a6;
+  color: #fff;
+}
+
+/* Botão secundário com contorno azul */
+.btn-secondary {
+  background: #ffffff;
+  color: #0054a6;
+  border: 2px solid #0054a6;
+}
+
+/* Seção hero clara */
+.hero {
+  background: linear-gradient(90deg, #f0f6ff 0%, #e8f1ff 100%);
+  color: #003d79;
+  /* Ajuste de espaçamento vertical para melhorar a visualização em dispositivos menores */
+  padding: 3rem 1rem;
+}
+
+/* Destaque da hero em laranja */
+/* Destaque da hero em amarelo dourado para alinhamento com a identidade visual */
+.hero .highlight {
+  font-weight: 600;
+  color: #f9c806;
+}
+
+/* Passos claros */
+.steps {
+  background: #f5faff;
+  color: #003d79;
+}
+
+.steps h2 {
+  font-weight: 600;
+}
+
+/* Itens de passo com fundo branco e borda */
+.step-item {
+  background: #ffffff;
+  border: 1px solid #dbe6ff;
+}
+
+/* Seção de pedido clara */
+.order-section {
+  /* Ajuste de preenchimento para evitar rolagem excessiva */
+  background: #f5faff;
+  padding: 2rem 0;
+}
+
+/* Layout para cartão e painel de formulário */
+.order-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Ajusta a largura do container na seção de pedido para ocupar toda a tela.
+   Isso permite que os cartões se estendam lateralmente em telas maiores, 
+   reduzindo espaços laterais desnecessários. */
+.order-section .container {
+  /* Ocupa quase toda a largura, mas deixa uma margem lateral para harmonia */
+  width: 98%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Antigos estilos de cartão (versão prévia) foram comentados para evitar
+   conflito com o layout atualizado. Caso precise resgatar estilos
+   antigos, descomente e ajuste conforme necessário. */
+/*
+.battery-card {
+  background: #ffffff;
+  border: 1px solid #dbe6ff;
+  color: #003d79;
+  padding: 1.5rem;
+  border-radius: 8px;
+  flex: 0 0 38%;
+  display: none;
+}
+.battery-card p {
+  margin: 0.25rem 0;
+}
+
+*/
+
+
+/* Painel de formulário com cores claras */
+.order-form-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: #003d79;
+}
+
+/* Barra de progresso com rótulos */
+.progress {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  text-align: center;
+  color: #7c8aa7;
+  font-size: 0.75rem;
+}
+.progress-step .circle {
+  /* Reduz o tamanho dos círculos da barra de progresso para caber melhor em telas menores */
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #dbe6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #003d79;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.progress-step.active .circle {
+  background: #0054a6;
+  color: #ffffff;
+}
+.progress-step.active .label {
+  color: #0054a6;
+  font-weight: 600;
+}
+
+/* Reset any background applied to the entire active step from previous rules */
+.progress-step.active {
+  background: transparent;
+  color: inherit;
+}
+
+/* Campos de formulário claros */
+.field-group input,
+.field-group select {
+  background: #f9fbff;
+  border: 1px solid #ccd6e6;
+  color: #003d79;
+  border-radius: 6px;
+}
+
+/* ========== Estilo para transformar opções de rádio em botões ========== */
+.field-group label {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  margin-right: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  user-select: none;
+}
+.field-group label input[type="radio"] {
+  display: none;
+}
+/* Estado ativo do botão de rádio */
+.field-group label.active {
+  background-color: var(--brand-blue);
+  color: #fff;
+  border-color: var(--brand-blue);
+}
+/* Ajuste para labels que contenham texto em destaque laranja dentro de labels de benefício */
+.field-group label.active .highlight-orange {
+  color: #fff;
+}
+.field-group input::placeholder {
+  color: #7c8aa7;
+}
+
+/* Checkbox label cor escura */
+.checkbox label {
+  color: #003d79;
+}
+
+/* Adiciona uma separação apenas para o grupo de ações do passo 3 (botão de solicitação) */
+.form-actions {
+  margin-top: 1rem;
+}
+
+/* Sumário claro */
+.order-summary {
+  background: #ffffff;
+  border: 1px solid #dbe6ff;
+  color: #003d79;
+  white-space: pre-wrap;
+}
+
+/* Botão de WhatsApp apenas com ícone */
+.whatsapp-link {
+  width: 56px;
+  height: 56px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+.whatsapp-link img {
+  width: 28px;
+  height: 28px;
+  filter: invert(0);
+}
+
+/* Rótulos em linha para as opções de local de agendamento */
+.inline-label {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 1rem;
+  font-size: 0.9rem;
+  color: #003d79;
+}
+.inline-label input {
+  margin-right: 0.25rem;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 768px) {
+  /* Ajusta o container principal para empilhar cartão e formulário verticalmente */
+  .order-container {
+    flex-direction: column;
+  }
+  .battery-card {
+    flex: 1 1 auto;
+    width: 100%;
+    margin-bottom: 1.5rem;
+  }
+  .order-form-panel {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+  /* Reduz o tamanho dos círculos e texto da barra de progresso */
+  .progress-step .circle {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+  }
+  .progress-step {
+    font-size: 0.7rem;
+  }
+  /* Ajusta tamanhos de títulos e campos para caber melhor */
+  .form-step h3 {
+    font-size: 1.1rem;
+  }
+  .field-group input,
+  .field-group select {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+  .order-form-panel button {
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Seção de dúvidas (FAQ) */
+.faq {
+  background: #f5faff;
+  padding: 2rem 0;
+  color: #003d79;
+}
+.faq h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+.faq-item {
+  border: 1px solid #dbe6ff;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  background: #ffffff;
+}
+.faq-question {
+  width: 100%;
+  background: #ffffff;
+  color: #003d79;
+  padding: 1rem;
+  text-align: left;
+  font-size: 1rem;
+  /* Igualamos o peso da fonte das perguntas à das respostas para manter consistência */
+  font-weight: 400;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.faq-question::after {
+  content: '▼';
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
+}
+.faq-item.open .faq-question::after {
+  transform: rotate(180deg);
+}
+.faq-answer {
+  display: none;
+  padding: 0.75rem 1rem 1rem 1rem;
+  background: #f9fbff;
+  color: #003d79;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+/* Rodapé */
+.footer {
+  /* Altera o rodapé para um tom de azul escuro, combinando com os botões principais */
+  background: #003d79;
+  color: #ffffff;
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.85rem;
+}
+.footer p {
+  margin: 0.25rem 0;
+}
+
+/*
+ * Ajustes responsivos para dispositivos móveis (largura até 768px)
+ * Esses estilos reduzem os espaços verticais, reorganizam o cartão e o painel de pedido
+ * em uma única coluna e diminuem o tamanho dos elementos para melhorar a experiência
+ * em telas estreitas como celulares (formato 9x16).
+ */
+@media (max-width: 768px) {
+  /* Layout em coluna para o cartão e formulário */
+  .order-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  /* O cartão de bateria ocupa toda a largura */
+  .battery-card {
+    flex: 1 1 100%;
+    margin-bottom: 1rem;
+  }
+  /* Painel de formulário ocupa toda a largura */
+  .order-form-panel {
+    width: 100%;
+  }
+  /* Reduz ainda mais o espaçamento entre campos de formulário em telas estreitas */
+  .order-form-panel .field-group {
+    margin-bottom: 0.4rem;
+  }
+  /* Ajusta o tamanho das etapas da barra de progresso */
+  .progress-step .circle {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+  .progress-step {
+    font-size: 0.7rem;
+  }
+  /* Ajusta o botão principal do cartão para telas menores */
+  .btn-order-battery {
+    margin-top: 0.75rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+  /* Ajusta espaçamento do sumário e seção de dúvidas */
+  .order-summary {
+    margin-top: 0.75rem;
+  }
+  .faq {
+    padding: 1.5rem 0;
+  }
+  .faq h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Progress bar redesign: circles with labels below
+   To avoid stretched ovals and improve legibility, each step in the
+   progress bar is represented as a small circle followed by a label.  */
+.progress {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+.progress-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #7c8aa7;
+  /* Remove fixed dimensions and background from earlier definitions */
+  width: auto;
+  height: auto;
+  background: transparent;
+  border-radius: 0;
+}
+.progress-step .circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #7c8aa7;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+  color: #7c8aa7;
+  font-weight: 600;
+}
+.progress-step .label {
+  line-height: 1.2;
+}
+.progress-step.active .circle {
+  background: #0054a6;
+  border-color: #0054a6;
+  color: #ffffff;
+}
+.progress-step.active .label {
+  color: #0054a6;
+  font-weight: 600;
+}
+
+/* Responsive tweaks for small screens */
+@media (max-width: 768px) {
+  .progress-step {
+    font-size: 0.65rem;
+  }
+  .progress-step .circle {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+}
+/* ====== ajustes do modal: campo de cidade ====== */
+.city-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;              /* espaço entre input e botão */
+}
+
+.city-group input {
+  flex: 1;               /* input ocupa toda a largura disponível */
+}
+
+/* botão 'Localização' discreto e menor */
+.btn-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 4px 8px;
+  border: 1px solid #d9d9d9;
+  background: #f6f7f8;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  transition: background .15s ease, border-color .15s ease, transform .05s ease;
+}
+
+.btn-location:hover { background: #f0f2f4; border-color: #cfcfcf; }
+.btn-location:active { transform: translateY(1px); }
+.btn-location img { width: 14px; height: 14px; display: block; }
+
+/* centrando o botão 'Selecionar' do modal */
+.select-btn-wrapper { display: flex; justify-content: center; }
+/* botão de localização apenas com ícone */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.btn-icon img {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1); /* deixa o ícone branco, igual ao texto do botão */
+}
+/*
+
+/* === Novos estilos para seleção de bateria === */
+/* Container que agrupa as três opções de bateria. Utiliza flex para
+   distribuir os cartões lado a lado e permite que eles quebrem linha
+   em telas menores. */
+.battery-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Cada opção de bateria reutiliza o estilo base do cartão de bateria. O
+   flex define que cada cartão ocupa aproximadamente um terço da largura
+   disponível. */
+.battery-options .battery-card {
+  flex: 1 1 calc(33.333% - 1rem);
+  display: block;
+  cursor: pointer;
+  border: 1px solid #dbe6ff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Destaque visual para o cartão selecionado. A cor amarela remete à
+   identidade visual da marca e ajuda a indicar claramente qual opção
+   está ativa. */
+.battery-options .battery-card.selected {
+  border-color: #f5c046;
+  box-shadow: 0 0 0 2px #f5c046;
+}
+
+/*
+ * Ajustes responsivos para exibição das opções de bateria. Em telas
+ * maiores (desktop) os cartões são exibidos lado a lado ocupando
+ * aproximadamente um terço da largura disponível. Em telas menores
+ * (até 600px de largura), os cartões passam a ocupar toda a linha,
+ * posicionando-se verticalmente um embaixo do outro para melhor
+ * legibilidade em dispositivos móveis.
+ */
+@media (max-width: 600px) {
+  .battery-options .battery-card {
+    flex: 1 1 100%;
+  }
+}
+
+/* ========================
+   Nova estrutura de cartão de bateria
+   Estas regras definem a aparência tanto do cartão único
+   (detalhe após a escolha do usuário) quanto das opções
+   apresentadas no fluxo inicial. Elas são inspiradas na
+   referência fornecida, com imagem à esquerda, preço em
+   destaque, barra de desconto, especificações, linhas de
+   informações (cidade/veículo), lista de benefícios e
+   botão de chamada para ação. As cores e espaçamentos
+   seguem a identidade visual de Baterias 1.  */
+
+*/

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acompanhamento de Pedido – Baterias 1</title>
+    <!-- CSS principal e overrides -->
+    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="override.css?v=6" />
+    <!-- Ícone da guia -->
+    <link rel="icon" type="image/png" href="assets/icons/battery.svg" />
+    <style>
+      /* Ajustes específicos para a página de acompanhamento */
+      .tracking-container { 
+        max-width: 800px; 
+        margin: 0 auto; 
+        padding: 1.5rem; 
+      }
+      
+      .page-title {
+        font-size: 1.8rem;
+        color: var(--dark-blue, #003d79);
+        margin-bottom: 1rem;
+        text-align: center;
+        font-weight: 700;
+      }
+      
+      .tracking-container h3 { 
+        font-size: 1.25rem; 
+        margin-top: 1.5rem; 
+        margin-bottom: 0.5rem; 
+        color: var(--dark-blue, #003d79); 
+        font-weight: 600;
+      }
+      
+      .tracking-container ul { 
+        list-style: none; 
+        padding: 0; 
+        margin: 0; 
+        background: #fff;
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+      
+      .tracking-container li { 
+        margin: 0.5rem 0; 
+        font-size: 0.95rem; 
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.25rem 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      
+      .tracking-container li:last-child {
+        border-bottom: none;
+      }
+      
+      .tracking-container li span.label { 
+        font-weight: 600; 
+        color: var(--dark-blue, #003d79);
+        min-width: 140px;
+      }
+      
+      .tracking-container li span.value {
+        flex: 1;
+        text-align: right;
+        color: #333;
+      }
+      
+      .congrats-message { 
+        margin: 1.5rem 0; 
+        font-size: 1.1rem; 
+        font-weight: 600; 
+        color: var(--dark-blue, #003d79); 
+        background: #e8f4fd;
+        padding: 1rem;
+        border-radius: 8px;
+        border-left: 4px solid var(--dark-blue, #003d79);
+        text-align: center;
+      }
+      
+      .order-summary {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        border: 1px solid #e9ecef;
+      }
+      
+      .order-summary h2 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.2rem;
+        color: var(--dark-blue, #003d79);
+      }
+      
+      .delivery-info {
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        text-align: center;
+        font-weight: 600;
+      }
+      
+      .whatsapp-btn { 
+        position: fixed; 
+        bottom: 1.5rem; 
+        left: 50%; 
+        transform: translateX(-50%); 
+        background: #25d366; 
+        color: #fff; 
+        border: none; 
+        border-radius: 25px; 
+        padding: 1rem 2.5rem; 
+        font-weight: 600; 
+        font-size: 0.95rem; 
+        cursor: pointer; 
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        transition: all 0.3s ease;
+        z-index: 1000;
+      }
+      
+      .whatsapp-btn:hover { 
+        transform: translateX(-50%) translateY(-2px);
+        box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+      }
+      
+      .status-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      
+      .status-em-andamento {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+      }
+      
+      .status-finalizado {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      
+      .status-cancelado {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      
+      /* Responsividade */
+      @media (max-width: 768px) {
+        .tracking-container {
+          padding: 1rem;
+        }
+        
+        .page-title {
+          font-size: 1.5rem;
+        }
+        
+        .tracking-container li {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.25rem;
+        }
+        
+        .tracking-container li span.label {
+          min-width: auto;
+        }
+        
+        .tracking-container li span.value {
+          text-align: left;
+        }
+        
+        .whatsapp-btn {
+          left: 1rem;
+          right: 1rem;
+          transform: none;
+          width: calc(100% - 2rem);
+          text-align: center;
+        }
+        
+        .whatsapp-btn:hover {
+          transform: translateY(-2px);
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .tracking-container {
+          padding: 0.5rem;
+        }
+        
+        .page-title {
+          font-size: 1.3rem;
+        }
+        
+        .congrats-message {
+          font-size: 1rem;
+          padding: 0.75rem;
+        }
+        
+        .tracking-container h3 {
+          font-size: 1.1rem;
+        }
+        
+        .tracking-container li {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cabeçalho padrão -->
+    <header class="header" style="padding: 0.8rem 1rem;">
+      <div class="container header-content" style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="logo" style="display:flex;align-items:center;">
+          <img src="logo_baterias1.jpeg" alt="Logomarca Baterias 1" style="height:36px; width:auto;" />
+        </div>
+        <h2 style="color:#fff; font-size:1rem; margin:0;">Acompanhamento de Pedido</h2>
+      </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main style="margin-top:80px;">
+      <div class="tracking-container" id="trackingContainer">
+        <h1 class="page-title">Acompanhamento de Pedido</h1>
+        <!-- O conteúdo dinâmico será preenchido pelo script -->
+      </div>
+    </main>
+
+    <button class="whatsapp-btn" id="talkToExpertBtn">
+      💬 Falar com especialista
+    </button>
+
+    <script>
+      // Função para formatar data/hora no formato dd/mm/aaaa hh:mm
+      function formatDateTime(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        const day = String(d.getDate()).padStart(2, '0');
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const year = d.getFullYear();
+        const hours = String(d.getHours()).padStart(2, '0');
+        const mins = String(d.getMinutes()).padStart(2, '0');
+        return `${day}/${month}/${year} ${hours}:${mins}`;
+      }
+      
+      // Função para formatar horário (hh:mm) a partir de ISO
+      function formatHour(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        const hours = String(d.getHours()).padStart(2, '0');
+        const mins = String(d.getMinutes()).padStart(2, '0');
+        return `${hours}:${mins}`;
+      }
+      
+      // Função para formatar preço
+      function formatPrice(price) {
+        const num = Number(price || 0);
+        return num.toLocaleString('pt-BR', {
+          style: 'currency',
+          currency: 'BRL'
+        });
+      }
+      
+      // Função para obter badge de status
+      function getStatusBadge(status) {
+        const statusClass = status ? status.toLowerCase().replace(' ', '-') : 'em-andamento';
+        return `<span class="status-badge status-${statusClass}">${status || 'Em andamento'}</span>`;
+      }
+      
+      // Função para obter label de pagamento
+      function getPaymentLabel(type) {
+        switch(type) {
+          case 'credito': return 'Cartão de crédito';
+          case 'debito': return 'Cartão de débito';
+          case 'pix': return 'PIX';
+          case 'dinheiro': return 'Dinheiro';
+          default: return type || 'Não informado';
+        }
+      }
+      
+      // Recupera ID da URL
+      function getOrderId() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('id');
+      }
+      
+      function populatePage() {
+        const id = getOrderId();
+        const container = document.getElementById('trackingContainer');
+        let orders = [];
+        
+        try {
+          orders = JSON.parse(localStorage.getItem('orders') || '[]');
+        } catch (e) {
+          console.error('Erro ao carregar pedidos:', e);
+        }
+        
+        // Se não houver pedidos ou ID não encontrado, exibe mensagem
+        let order = null;
+        if (id) {
+          order = orders.find(o => String(o.id) === String(id));
+        }
+        
+        // Se não encontrou com ID, pega o último pedido
+        if (!order && orders.length > 0) {
+          order = orders[orders.length - 1];
+        }
+        
+        if (!order) {
+          container.innerHTML = `
+            <h1 class="page-title">Acompanhamento de Pedido</h1>
+            <div class="order-summary">
+              <p>Nenhum pedido encontrado.</p>
+              <p>Verifique se o link está correto ou faça um novo pedido.</p>
+            </div>
+          `;
+          document.getElementById('talkToExpertBtn').style.display = 'none';
+          return;
+        }
+        
+        // Monta previsão de entrega como intervalo (ex.: 22:20 - 22:30)
+        let previsao = 'Calculando...';
+        if (order.predicted_start && order.predicted_end) {
+          const start = formatHour(order.predicted_start);
+          const end = formatHour(order.predicted_end);
+          previsao = `${start} - ${end}`;
+        } else if (order.delivery && order.delivery.schedule) {
+          previsao = `${order.delivery.schedule.date} ${order.delivery.schedule.time}`;
+        } else if (order.delivery && order.delivery.type === '45min') {
+          previsao = 'Em até 45 minutos';
+        }
+        
+        // Pedido label: sempre exibe apenas o número do pedido
+        const pedidoLabel = `#${order.id || 'N/A'}`;
+        
+        // Monta HTML
+        let html = '';
+        
+        // Mensagem de parabéns sempre no topo do acompanhamento
+        html += `<p class="congrats-message">Parabéns, você fez a melhor escolha! O técnico está a caminho para tirar você do prego!</p>`;
+        
+        // Resumo do pedido
+        html += `<div class="order-summary">`;
+        html += `<h2>Pedido ${pedidoLabel}</h2>`;
+        html += `<p><strong>Status:</strong> ${getStatusBadge(order.status)}</p>`;
+        html += `</div>`;
+        
+        // Informações de entrega
+        html += `<div class="delivery-info">`;
+        html += `<strong>Previsão de entrega:</strong> ${previsao}`;
+        html += `</div>`;
+        
+        // Dados do pedido
+        html += `<h3>Dados do Pedido</h3><ul>`;
+        
+        // Tipo de entrega
+        const deliveryType = order.delivery && order.delivery.type === '45min' ? 
+          'Receber em até 45 minutos' : 'Entrega agendada';
+        html += `<li><span class="label">Tipo de entrega:</span><span class="value">${deliveryType}</span></li>`;
+        
+        // Data/Hora do pedido
+        html += `<li><span class="label">Data/Hora do pedido:</span><span class="value">${formatDateTime(order.created_at)}</span></li>`;
+        
+        // Endereço completo
+        const fullAddress = order.address ? 
+          `${order.address.street || ''}, Nº ${order.address.number || ''}${order.address.complement ? ', ' + order.address.complement : ''}` :
+          'Não informado';
+        html += `<li><span class="label">Endereço:</span><span class="value">${fullAddress}</span></li>`;
+        
+        // Bairro
+        html += `<li><span class="label">Bairro:</span><span class="value">${(order.address && order.address.neighborhood) || 'Não informado'}</span></li>`;
+        
+        // Cidade
+        html += `<li><span class="label">Cidade:</span><span class="value">${order.city || 'Não informado'}</span></li>`;
+        
+        // Estado
+        html += `<li><span class="label">Estado:</span><span class="value">${order.state || 'Não informado'}</span></li>`;
+        
+        html += `</ul>`;
+        
+        // Dados da Bateria
+        html += `<h3>Dados da Bateria</h3><ul>`;
+        
+        // Marca da bateria (corrigido)
+        const batteryBrand = (order.battery && order.battery.brand) || 
+                           (order.battery && order.battery.marca) || 
+                           order.marca || 'Não informado';
+        html += `<li><span class="label">Marca:</span><span class="value">${batteryBrand}</span></li>`;
+        
+        // Modelo da bateria (corrigido)
+        const batteryModel = (order.battery && order.battery.code) || 
+                           (order.battery && order.battery.modelo) || 
+                           order.modelo || 'Não informado';
+        html += `<li><span class="label">Modelo:</span><span class="value">${batteryModel}</span></li>`;
+        
+        // Amperagem
+        const amperage = (order.battery && order.battery.amperage) || 
+                        (order.battery && order.battery.amperagem) || 
+                        order.amperagem || 'Não informado';
+        html += `<li><span class="label">Amperagem:</span><span class="value">${amperage}${amperage !== 'Não informado' ? 'A' : ''}</span></li>`;
+        
+        // Tecnologia
+        const technology = (order.battery && order.battery.technology) || 
+                          order.tecnologia || 'Não informado';
+        html += `<li><span class="label">Tecnologia:</span><span class="value">${technology}</span></li>`;
+        
+        // Preço
+        const price = Number((order.battery && order.battery.price) || order.total || order.preco || 0);
+        html += `<li><span class="label">Preço:</span><span class="value">${formatPrice(price)}</span></li>`;
+        
+        html += `</ul>`;
+        
+        // Dados do Veículo
+        html += `<h3>Dados do Veículo</h3><ul>`;
+        
+        if (order.vehicle) {
+          html += `<li><span class="label">Marca:</span><span class="value">${order.vehicle.marca || 'Não informado'}</span></li>`;
+          html += `<li><span class="label">Modelo:</span><span class="value">${order.vehicle.modelo || 'Não informado'}</span></li>`;
+          html += `<li><span class="label">Ano:</span><span class="value">${order.vehicle.ano || 'Não informado'}</span></li>`;
+          if (order.vehicle.versao) {
+            html += `<li><span class="label">Versão:</span><span class="value">${order.vehicle.versao}</span></li>`;
+          }
+        } else {
+          html += `<li><span class="label">Veículo:</span><span class="value">Não informado</span></li>`;
+        }
+        
+        html += `</ul>`;
+        
+        // Dados de Pagamento
+        html += `<h3>Dados de Pagamento</h3><ul>`;
+        
+        // Forma de pagamento
+        const paymentType = order.payment ? order.payment.type : order.pagamento;
+        html += `<li><span class="label">Forma de pagamento:</span><span class="value">${getPaymentLabel(paymentType)}</span></li>`;
+        
+        // Parcelamento
+        const installments = (order.payment && order.payment.installments) || order.parcelas;
+        if (paymentType === 'credito' && installments) {
+          html += `<li><span class="label">Parcelamento:</span><span class="value">${installments}x</span></li>`;
+        } else {
+          html += `<li><span class="label">Parcelamento:</span><span class="value">À vista</span></li>`;
+        }
+        
+        html += `</ul>`;
+        
+        // Dados do cliente
+        html += `<h3>Dados do Cliente</h3><ul>`;
+        
+        if (order.customer) {
+          html += `<li><span class="label">Nome:</span><span class="value">${order.customer.name || 'Não informado'}</span></li>`;
+          html += `<li><span class="label">Telefone:</span><span class="value">${order.customer.phone || 'Não informado'}</span></li>`;
+          html += `<li><span class="label">E-mail:</span><span class="value">${order.customer.email || 'Não informado'}</span></li>`;
+        } else {
+          html += `<li><span class="label">Nome:</span><span class="value">${order.nome || 'Não informado'}</span></li>`;
+          html += `<li><span class="label">Telefone:</span><span class="value">${order.telefone || 'Não informado'}</span></li>`;
+          html += `<li><span class="label">E-mail:</span><span class="value">${order.email || 'Não informado'}</span></li>`;
+        }
+        
+        // CPF/CNPJ
+        const document = (order.payment && order.payment.document) || order.cpf || order.cnpj || 'Não informado';
+        html += `<li><span class="label">CPF/CNPJ:</span><span class="value">${document}</span></li>`;
+        
+        html += `</ul>`;
+        
+        // Preenche o container com o HTML gerado
+        container.innerHTML = html;
+        
+        // Atualiza ação do botão para enviar resumo ao especialista
+        const btn = document.getElementById('talkToExpertBtn');
+        btn.addEventListener('click', function() {
+          const msg = encodeURIComponent(
+            order.summary || 
+            `Olá! Gostaria de falar sobre o pedido ${pedidoLabel}. Preciso de ajuda com o acompanhamento da entrega.`
+          );
+          const phone = '5511970901461';
+          window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+        });
+      }
+      
+      document.addEventListener('DOMContentLoaded', populatePage);
+    </script>
+  </body>
+</html>
+

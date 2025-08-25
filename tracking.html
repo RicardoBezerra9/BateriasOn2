@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acompanhamento de Pedido – Baterias 1</title>
+    <!-- CSS principal e overrides -->
+    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="override.css?v=6" />
+    <!-- Ícone da guia -->
+    <link rel="icon" type="image/png" href="assets/icons/battery.svg" />
+    <style>
+      /* Ajustes específicos para a página de acompanhamento */
+      .tracking-container { max-width: 800px; margin: 0 auto; padding: 1.5rem; }
+      .tracking-container h1 { font-size: 1.5rem; color: var(--dark-blue, #003d79); margin-bottom: 0.5rem; }
+      .tracking-container h3 { font-size: 1.25rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--dark-blue, #003d79); }
+      .tracking-container ul { list-style: none; padding: 0; margin: 0; }
+      .tracking-container li { margin: 0.25rem 0; font-size: 0.95rem; }
+      .tracking-container li span { font-weight: 600; margin-right: 4px; }
+      .congrats-message { margin-top: 1.5rem; font-size: 1rem; font-weight: 600; color: var(--dark-blue, #003d79); }
+      .whatsapp-btn { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: #0054a6; color: #fff; border: none; border-radius: 8px; padding: 1rem 2.5rem; font-weight: 500; font-size: 0.95rem; cursor: pointer; }
+      .whatsapp-btn:hover { filter: brightness(1.05); }
+    </style>
+  </head>
+  <body>
+    <!-- Cabeçalho padrão -->
+    <header class="header" style="padding: 0.8rem 1rem;">
+      <div class="container header-content" style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="logo" style="display:flex;align-items:center;">
+          <img src="logo_baterias1.jpeg" alt="Logomarca Baterias 1" style="height:36px; width:auto;" />
+        </div>
+        <h2 style="color:#fff; font-size:1rem; margin:0;">Acompanhamento de Pedido</h2>
+      </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main style="margin-top:80px;">
+      <div class="tracking-container" id="trackingContainer">
+        <!-- O conteúdo dinâmico será preenchido pelo script -->
+      </div>
+    </main>
+
+    <button class="whatsapp-btn" id="talkToExpertBtn">Falar com especialista</button>
+
+    <script>
+      // Função para formatar data/hora no formato dd/mm/aaaa hh:mm
+      function formatDateTime(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        const day = String(d.getDate()).padStart(2, '0');
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const year = d.getFullYear();
+        const hours = String(d.getHours()).padStart(2, '0');
+        const mins = String(d.getMinutes()).padStart(2, '0');
+        return `${day}/${month}/${year} ${hours}:${mins}`;
+      }
+      // Função para formatar horário (hh:mm) a partir de ISO
+      function formatHour(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        const hours = String(d.getHours()).padStart(2, '0');
+        const mins = String(d.getMinutes()).padStart(2, '0');
+        return `${hours}:${mins}`;
+      }
+      // Recupera ID da URL
+      function getOrderId() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('id');
+      }
+      function populatePage() {
+        const id = getOrderId();
+        const container = document.getElementById('trackingContainer');
+        let orders = [];
+        try {
+          orders = JSON.parse(localStorage.getItem('orders') || '[]');
+        } catch (e) {}
+        // Se não houver pedidos ou ID não encontrado, exibe mensagem
+        let order = null;
+        if (id) {
+          order = orders.find(o => String(o.id) === String(id));
+        }
+        // Se não encontrou com ID, pega o último pedido
+        if (!order && orders.length > 0) {
+          order = orders[orders.length - 1];
+        }
+        if (!order) {
+          container.innerHTML = '<p>Nenhum pedido encontrado.</p>';
+          document.getElementById('talkToExpertBtn').style.display = 'none';
+          return;
+        }
+        // Monta previsão de entrega como intervalo (ex.: 22:20 - 22:30)
+        let previsao = '';
+        if (order.predicted_start && order.predicted_end) {
+          const start = formatHour(order.predicted_start);
+          const end = formatHour(order.predicted_end);
+          previsao = `${start} - ${end}`;
+        } else if (order.delivery && order.delivery.schedule) {
+          previsao = `${order.delivery.schedule.date} ${order.delivery.schedule.time}`;
+        }
+        // Pedido label: sempre exibe apenas o número do pedido (não o resumo)
+        const pedidoLabel = `Pedido #${order.id}`;
+        // Monta HTML
+        let html = '';
+        // Mensagem de parabéns sempre no topo do acompanhamento
+        html += `<p class="congrats-message">Parabéns, você fez a melhor escolha! O técnico está a caminho para tirar você do prego!</p>`;
+        html += `<p><strong>Pedido:</strong> ${pedidoLabel}</p>`;
+        html += `<p><strong>Previsão de entrega:</strong> ${previsao}</p>`;
+        // Dados do pedido
+        html += `<h3>Dados do Pedido</h3><ul>`;
+        // Tipo de entrega
+        html += `<li><span>Tipo de entrega:</span> ${order.delivery.type === '45min' ? 'Receber em até 45 minutos' : 'Entrega agendada'}</li>`;
+        // Data/Hora do pedido
+        html += `<li><span>Data/Hora do pedido:</span> ${formatDateTime(order.created_at)}</li>`;
+        // Endereço
+        html += `<li><span>Endereço:</span> ${order.address.street}, Nº ${order.address.number}${order.address.complement ? ', ' + order.address.complement : ''}</li>`;
+        // Bairro
+        html += `<li><span>Bairro:</span> ${order.address.neighborhood || '-'}</li>`;
+        // Cidade
+        html += `<li><span>Cidade:</span> ${order.city}</li>`;
+        // Marca e modelo da bateria
+        html += `<li><span>Marca da bateria:</span> ${order.battery && order.battery.brand ? order.battery.brand : '-'}</li>`;
+        html += `<li><span>Modelo da bateria:</span> ${order.battery && order.battery.code ? order.battery.code : '-'}</li>`;
+        // Veículo
+        html += `<li><span>Veículo:</span> ${order.vehicle.marca} ${order.vehicle.modelo} ${order.vehicle.ano}${order.vehicle.versao ? ' ' + order.vehicle.versao : ''}</li>`;
+        // Preço
+        const price = Number(order.battery.price || 0);
+        html += `<li><span>Preço:</span> R$ ${price.toFixed(2).replace('.', ',')}</li>`;
+        // Parcelamento
+        if (order.payment.type === 'credito' && order.payment.installments) {
+          html += `<li><span>Parcelamento:</span> ${order.payment.installments}</li>`;
+        } else {
+          html += `<li><span>Parcelamento:</span> À vista</li>`;
+        }
+        // Forma de pagamento
+        let paymentLabel = '';
+        switch (order.payment.type) {
+          case 'credito': paymentLabel = 'Cartão de crédito'; break;
+          case 'debito': paymentLabel = 'Cartão de débito'; break;
+          case 'pix': paymentLabel = 'PIX'; break;
+          case 'dinheiro': paymentLabel = 'Dinheiro'; break;
+          default: paymentLabel = order.payment.type;
+        }
+        html += `<li><span>Forma de pagamento:</span> ${paymentLabel}</li>`;
+        html += `</ul>`;
+        // Dados do cliente
+        html += `<h3>Dados do Cliente</h3><ul>`;
+        html += `<li><span>Nome:</span> ${order.customer.name}</li>`;
+        html += `<li><span>CPF/CNPJ:</span> ${order.payment.document || '-'}</li>`;
+        html += `<li><span>Telefone:</span> ${order.customer.phone}</li>`;
+        html += `<li><span>E-mail:</span> ${order.customer.email}</li>`;
+        html += `</ul>`;
+        // Preenche o container com o HTML gerado
+        container.innerHTML = html;
+        // Atualiza ação do botão para enviar resumo ao especialista
+        const btn = document.getElementById('talkToExpertBtn');
+        btn.addEventListener('click', function() {
+          const msg = encodeURIComponent(order.summary || `Olá, gostaria de falar sobre o pedido #${order.id}.`);
+          const phone = '5511970901461';
+          window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+        });
+      }
+      document.addEventListener('DOMContentLoaded', populatePage);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+/* Correções de layout para o fluxo automático */
+
+/* Layout responsivo para desktop após seleção de bateria */
+@media (min-width: 769px) {
+  .order-container.selected-battery {
+    display: grid !important;
+    grid-template-columns: 1fr 2fr !important;
+    gap: 2rem !important;
+    align-items: start !important;
+  }
+  
+  .order-container.selected-battery #batteryCard {
+    position: sticky !important;
+    top: 2rem !important;
+    max-width: 400px !important;
+  }
+  
+  .order-container.selected-battery .order-form-panel {
+    flex: 1 !important;
+  }
+}
+
+/* Layout mobile após seleção de bateria */
+@media (max-width: 768px) {
+  .order-container.selected-battery {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+  
+  .order-container.selected-battery #batteryCard {
+    position: static !important;
+    max-width: none !important;
+    order: 1;
+  }
+  
+  .order-container.selected-battery .order-form-panel {
+    order: 2;
+  }
+}
+
+/* Ajustes para o card único selecionado */
+.battery-card.single-selected {
+  max-width: 100% !important;
+  margin-bottom: 1rem !important;
+}
+
+/* Transições suaves */
+.order-container {
+  transition: all 0.3s ease;
+}
+
+#batteryCard {
+  transition: all 0.3s ease;
+}
+
+.order-form-panel {
+  transition: all 0.3s ease;
+}
+
